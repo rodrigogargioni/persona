@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construção de Persona — Questionário Exclusivo</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+<body>
+  <div class="save-indicator" id="saveIndicator">&#10003; Resposta salva automaticamente</div>
+
+  <!-- Registration -->
+  <div id="registrationScreen">
+    <div class="header">
+      <div class="header-badge">Exclusivo</div>
+      <h1>Construção de<br><em>Persona</em></h1>
+      <p>Questionário estratégico para construção do seu posicionamento digital no mercado de transporte executivo.</p>
+    </div>
+    <div class="registration-form">
+      <h2>Antes de começar</h2>
+      <p>Informe seus dados para salvar seu progresso. Você pode pausar e retomar a qualquer momento.</p>
+      <div class="form-group">
+        <label>Seu nome completo</label>
+        <input type="text" id="regName" placeholder="Ex: João Silva" required>
+      </div>
+      <div class="form-group">
+        <label>Seu e-mail</label>
+        <input type="email" id="regEmail" placeholder="Ex: joao@email.com" required>
+      </div>
+      <button class="btn btn-primary" onclick="startQuestionnaire()" style="width:100%; margin-top: 8px;">
+        Começar Questionário
+      </button>
+    </div>
+  </div>
+
+  <!-- Questionnaire -->
+  <div id="questionnaireScreen" style="display:none">
+    <div class="progress-container">
+      <div class="container">
+        <div class="progress-info">
+          <span class="progress-label" id="progressLabel">Seção A — Origem</span>
+          <span class="progress-percentage" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="section-indicators" id="sectionIndicators"></div>
+      </div>
+    </div>
+
+    <div class="container" id="sectionsContainer"></div>
+  </div>
+
+  <!-- Completion -->
+  <div class="completion-screen" id="completionScreen">
+    <div class="completion-icon">&#10003;</div>
+    <h2>Questionário Completo</h2>
+    <p>Obrigado por dedicar seu tempo. Suas respostas são a base para construirmos uma persona autêntica e poderosa para o seu perfil.</p>
+  </div>
+
+  <script src="/js/questionnaire.js"></script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona Admin — Painel de Controle</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+<body>
+
+  <!-- ===== LOGIN ===== -->
+  <div class="login-container" id="loginScreen">
+    <div class="login-ambient"></div>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-line"></div>
+        <div class="login-brand-badge">ADMIN</div>
+        <h1>Persona</h1>
+        <p>Painel exclusivo para gerenciamento<br>de respostas do questionário</p>
+      </div>
+      <div class="login-form">
+        <div class="form-group">
+          <label>Usuário</label>
+          <div class="input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <div class="input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-login" onclick="login()">
+          <span>Acessar painel</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="login-error" id="loginError">Credenciais inválidas. Tente novamente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div class="admin-layout" id="adminLayout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">P</div>
+        <div>
+          <div class="sidebar-brand-name">Persona</div>
+          <div class="sidebar-brand-sub">Painel Admin</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <a href="#" class="active" onclick="showDashboard(event)" id="navDashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" onclick="showResponses(event)" id="navResponses">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Respostas</span>
+        </a>
+
+        <div class="nav-section-label" style="margin-top: 32px;">Sistema</div>
+        <a href="#" onclick="showSettings(event)" id="navSettings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Configurações</span>
+        </a>
+        <a href="#" onclick="logout()" class="nav-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <!-- ===== DASHBOARD VIEW ===== -->
+      <div id="dashboardView">
+        <div class="page-header">
+          <div>
+            <div class="page-header-badge">Visão geral</div>
+            <h1>Dashboard</h1>
+          </div>
+          <button class="btn btn-glass btn-sm" onclick="loadStats(); loadResponses();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Atualizar
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Total de Respostas</div>
+              <div class="stat-value" id="statTotal">0</div>
+            </div>
+          </div>
+          <div class="stat-card stat-card--success">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Completas</div>
+              <div class="stat-value" id="statCompleted">0</div>
+            </div>
+          </div>
+          <div class="stat-card stat-card--warning">
+            <div class="stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Em Andamento</div>
+              <div class="stat-value" id="statInProgress">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-top">
+            <h2>Respostas recentes</h2>
+          </div>
+          <div class="responses-table">
+            <div class="table-header">
+              <div>Respondente</div>
+              <div>E-mail</div>
+              <div>Progresso</div>
+              <div>Status</div>
+              <div>Data</div>
+            </div>
+            <div id="tableBody">
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <p>Nenhuma resposta registrada</p>
+                <span>As respostas aparecerão aqui conforme forem enviadas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DETAIL VIEW ===== -->
+      <div class="detail-view" id="detailView">
+        <div class="detail-top">
+          <button class="btn-back" onclick="hideDetail()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Voltar
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="deleteResponse()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Excluir
+          </button>
+        </div>
+
+        <div class="detail-profile">
+          <div class="detail-avatar" id="detailAvatar">T</div>
+          <div>
+            <h1 id="detailName">Respondente</h1>
+            <p id="detailMeta" class="detail-meta"></p>
+          </div>
+        </div>
+
+        <div class="detail-progress-bar">
+          <div class="detail-progress-fill" id="detailProgressFill"></div>
+        </div>
+
+        <div class="detail-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Respostas enviadas</span>
+        </div>
+
+        <div id="detailAnswers"></div>
+      </div>
+
+      <!-- ===== SETTINGS VIEW ===== -->
+      <div id="settingsView" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-header-badge">Sistema</div>
+            <h1>Configurações</h1>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <h3>Alterar Senha</h3>
+            </div>
+            <div class="form-group">
+              <label>Senha atual</label>
+              <input type="password" id="currentPass" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label>Nova senha</label>
+              <input type="password" id="newPass" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="changePassword()">Salvar nova senha</button>
+            <div id="passMsg" style="margin-top:14px; font-size:0.8rem;"></div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <h3>Link do Questionário</h3>
+            </div>
+            <p class="settings-desc">Envie este link para quem deve responder o questionário:</p>
+            <div class="link-box" id="questionnaireLink"></div>
+            <button class="btn btn-glass btn-sm" onclick="copyLink()" id="copyBtn">Copiar link</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const QUESTIONS_MAP = {
+      'A1': 'Onde você nasceu e cresceu?',
+      'A2': 'Qual foi o trabalho mais difícil que você já teve?',
+      'A3': 'Momento no fundo do poço?',
+      'A4': 'Primeira vez dirigindo um carro / carro de luxo?',
+      'A5': 'Alguém duvidou de você?',
+      'A6': 'Sacrifício grande pra chegar até aqui?',
+      'B7': 'Momento exato que decidiu entrar no transporte executivo?',
+      'B8': 'Como foi a primeira corrida executiva?',
+      'B9': 'Primeiro sinal de que podia virar grande?',
+      'B10': 'Já perdeu tudo ou quase tudo no negócio?',
+      'C11': 'Quantos anos de experiência?',
+      'C12': 'Quantas corridas executivas já fez/supervisou?',
+      'C13': 'Pior erro de um motorista executivo?',
+      'C14': 'Coisa mais simples pra impressionar um executivo?',
+      'C15': 'Código ou regra pessoal no atendimento?',
+      'C16': 'Como treina seus motoristas hoje?',
+      'C17': 'Diferença entre motorista de app e executivo?',
+      'C18': 'Tipo de cliente mais difícil?',
+      'C19': 'Técnica de direção que usa?',
+      'C20': 'O que precisa saber sobre SP que só experiência ensina?',
+      'D21': 'Cliente mais famoso ou importante?',
+      'D22': 'Situação de emergência ou perigo?',
+      'D23': 'Corrida mais longa?',
+      'D24': 'Algo engraçado ou inusitado?',
+      'D25': 'Cliente bravo que saiu elogiando?',
+      'D26': 'Perdeu um cliente importante?',
+      'D27': 'História de aeroporto marcante?',
+      'D28': 'Corrida que te emocionou?',
+      'E29': 'O que está quebrado no mercado?',
+      'E30': 'Por que Uber Black não é executivo de verdade?',
+      'E31': 'Motoristas de app que reclamam mas não investem?',
+      'E32': 'Qualquer pessoa pode ser motorista executivo?',
+      'E33': 'Conselho pra motorista de Uber migrar pro executivo?',
+      'E34': 'Algo que te revolta no mercado?',
+      'E35': 'Conselho para você mesmo de 5 anos atrás?',
+      'F36': 'Ensinar do zero — por onde começaria?',
+      'F37': 'Módulos/temas essenciais do curso?',
+      'F38': 'Quanto ganha um executivo vs app em SP?',
+      'F39': 'Histórias de motoristas que começaram do zero?',
+      'F40': 'Quem é o aluno ideal do curso?',
+      'F41': 'Quanto precisa investir pra começar no executivo?',
+      'F42': 'Toparia mostrar bastidores do treinamento?',
+      'G43': 'Como se veste pra trabalhar?',
+      'G44': 'Carro que mais gosta de dirigir?',
+      'G45': 'Acessório que é sua marca?',
+      'G46': 'Jeito de falar?',
+      'G47': 'Bordão ou frase que repete?',
+      'G48': 'Fotos que representam quem você é?'
+    };
+
+    const SECTION_NAMES = {
+      A: 'Origem', B: 'A Virada', C: 'Expertise e Método',
+      D: 'Histórias Reais', E: 'Visão de Mundo', F: 'O Curso', G: 'Identidade Visual'
+    };
+
+    let currentResponseId = null;
+    let authToken = localStorage.getItem('adminToken') || null;
+
+    function authHeaders() {
+      return { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' };
+    }
+
+    async function checkAuth() {
+      if (!authToken) return;
+      try {
+        const r = await fetch('/api/admin/check', { headers: authHeaders() });
+        const data = await r.json();
+        if (data.isAdmin) {
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('adminLayout').classList.add('active');
+          loadStats();
+          loadResponses();
+          document.getElementById('questionnaireLink').textContent = window.location.origin + '/';
+        } else {
+          localStorage.removeItem('adminToken');
+          authToken = null;
+        }
+      } catch(e) {}
+    }
+
+    async function login() {
+      const username = document.getElementById('loginUser').value;
+      const password = document.getElementById('loginPass').value;
+      try {
+        const r = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        if (r.ok) {
+          const data = await r.json();
+          authToken = data.token;
+          localStorage.setItem('adminToken', authToken);
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('adminLayout').classList.add('active');
+          loadStats();
+          loadResponses();
+          document.getElementById('questionnaireLink').textContent = window.location.origin + '/';
+        } else {
+          document.getElementById('loginError').style.display = 'block';
+          document.getElementById('loginPass').value = '';
+        }
+      } catch(e) {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('adminToken');
+      authToken = null;
+      location.reload();
+    }
+
+    async function loadStats() {
+      try {
+        const r = await fetch('/api/admin/stats', { headers: authHeaders() });
+        const data = await r.json();
+        animateNumber('statTotal', data.total);
+        animateNumber('statCompleted', data.completed);
+        animateNumber('statInProgress', data.inProgress);
+      } catch(e) {}
+    }
+
+    function animateNumber(id, target) {
+      const el = document.getElementById(id);
+      const current = parseInt(el.textContent) || 0;
+      if (current === target) return;
+      let step = 0;
+      const duration = 400;
+      const steps = 20;
+      const increment = (target - current) / steps;
+      const interval = setInterval(() => {
+        step++;
+        el.textContent = Math.round(current + increment * step);
+        if (step >= steps) {
+          el.textContent = target;
+          clearInterval(interval);
+        }
+      }, duration / steps);
+    }
+
+    async function loadResponses() {
+      try {
+        const r = await fetch('/api/admin/responses', { headers: authHeaders() });
+        const responses = await r.json();
+        const body = document.getElementById('tableBody');
+
+        if (responses.length === 0) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <p>Nenhuma resposta registrada</p>
+              <span>As respostas aparecerão aqui conforme forem enviadas</span>
+            </div>`;
+          return;
+        }
+
+        body.innerHTML = responses.map(resp => `
+          <div class="table-row" onclick="showDetail('${resp.id}')">
+            <div class="cell-name">
+              <div class="row-avatar">${(resp.respondent_name || 'A')[0].toUpperCase()}</div>
+              <strong>${resp.respondent_name || 'Sem nome'}</strong>
+            </div>
+            <div class="cell-email">${resp.respondent_email || '—'}</div>
+            <div class="cell-progress">
+              <div class="progress-mini"><div class="fill" style="width:${resp.progress}%"></div></div>
+              <span>${resp.progress}%</span>
+            </div>
+            <div>
+              <span class="status-badge ${resp.status === 'completo' ? 'complete' : 'in-progress'}">
+                ${resp.status === 'completo' ? 'Completo' : 'Em andamento'}
+              </span>
+            </div>
+            <div class="cell-date">${formatDate(resp.started_at)}</div>
+          </div>
+        `).join('');
+      } catch(e) {}
+    }
+
+    async function showDetail(id) {
+      currentResponseId = id;
+      try {
+        const r = await fetch('/api/admin/responses/' + id, { headers: authHeaders() });
+        const data = await r.json();
+        const name = data.response.respondent_name || 'Sem nome';
+
+        document.getElementById('detailAvatar').textContent = name[0].toUpperCase();
+        document.getElementById('detailName').textContent = name;
+        document.getElementById('detailMeta').textContent =
+          data.response.respondent_email + '  ·  ' + data.response.progress + '% completo  ·  Iniciado em ' + formatDate(data.response.started_at);
+        document.getElementById('detailProgressFill').style.width = data.response.progress + '%';
+
+        const answersDiv = document.getElementById('detailAnswers');
+
+        if (data.answers.length === 0) {
+          answersDiv.innerHTML = `
+            <div class="empty-state" style="padding: 60px 20px;">
+              <div class="empty-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <p>Nenhuma resposta registrada ainda</p>
+              <span>O respondente ainda não preencheu nenhuma pergunta</span>
+            </div>`;
+        } else {
+          let currentSection = '';
+          let html = '';
+          data.answers.forEach(a => {
+            const sectionKey = a.question_id[0];
+            if (sectionKey !== currentSection) {
+              currentSection = sectionKey;
+              html += '<div class="answers-section-divider"><span>Seção ' + sectionKey + ' — ' + (SECTION_NAMES[sectionKey] || '') + '</span></div>';
+            }
+            html += `
+              <div class="answer-card">
+                <div class="answer-question-id">${a.question_id}</div>
+                <div class="answer-question">${QUESTIONS_MAP[a.question_id] || a.question_id}</div>
+                <div class="answer-text">${escapeHtml(a.answer_text || '')}</div>
+                ${a.image_data ? '<div class="answer-image"><img src="' + a.image_data + '" onclick="window.open(\'' + a.image_data + '\', \'_blank\')"></div>' : ''}
+              </div>`;
+          });
+          answersDiv.innerHTML = html;
+        }
+
+        document.getElementById('dashboardView').style.display = 'none';
+        document.getElementById('settingsView').style.display = 'none';
+        document.getElementById('detailView').classList.add('active');
+      } catch(e) {}
+    }
+
+    function hideDetail() {
+      document.getElementById('detailView').classList.remove('active');
+      document.getElementById('dashboardView').style.display = 'block';
+      currentResponseId = null;
+    }
+
+    async function deleteResponse() {
+      if (!confirm('Excluir esta resposta permanentemente?')) return;
+      await fetch('/api/admin/responses/' + currentResponseId, { method: 'DELETE', headers: authHeaders() });
+      hideDetail();
+      loadStats();
+      loadResponses();
+    }
+
+    async function changePassword() {
+      const current = document.getElementById('currentPass').value;
+      const newP = document.getElementById('newPass').value;
+      if (!current || !newP) return;
+
+      const r = await fetch('/api/admin/change-password', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ currentPassword: current, newPassword: newP })
+      });
+
+      const msg = document.getElementById('passMsg');
+      if (r.ok) {
+        msg.style.color = 'var(--success)';
+        msg.textContent = 'Senha alterada com sucesso.';
+        document.getElementById('currentPass').value = '';
+        document.getElementById('newPass').value = '';
+      } else {
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'Senha atual incorreta.';
+      }
+    }
+
+    function copyLink() {
+      const link = document.getElementById('questionnaireLink').textContent;
+      navigator.clipboard.writeText(link);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar link', 2000);
+    }
+
+    function showDashboard(e) {
+      if(e) e.preventDefault();
+      document.getElementById('dashboardView').style.display = 'block';
+      document.getElementById('detailView').classList.remove('active');
+      document.getElementById('settingsView').style.display = 'none';
+      setActiveNav('navDashboard');
+      loadStats();
+      loadResponses();
+    }
+
+    function showResponses(e) {
+      if(e) e.preventDefault();
+      showDashboard();
+      setActiveNav('navResponses');
+    }
+
+    function showSettings(e) {
+      if(e) e.preventDefault();
+      document.getElementById('dashboardView').style.display = 'none';
+      document.getElementById('detailView').classList.remove('active');
+      document.getElementById('settingsView').style.display = 'block';
+      setActiveNav('navSettings');
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+      const el = document.getElementById(id);
+      if(el) el.classList.add('active');
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') login();
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>

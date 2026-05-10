@@ -1,0 +1,6 @@
+node_modules/
+.env
+persona.db
+persona.db-shm
+persona.db-wal
+.vercel/
